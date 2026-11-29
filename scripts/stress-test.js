@@ -1,7 +1,7 @@
 import http from 'k6/http';
 import { check, sleep } from 'k6';
 
-// Stress Test — pushes beyond normal capacity
+// Stress Test â€” pushes beyond normal capacity
 // Purpose: Find the breaking point and observe degradation behavior
 export const options = {
     stages: [
@@ -9,7 +9,7 @@ export const options = {
         { duration: '30s', target: 50 },   // above normal
         { duration: '30s', target: 100 },  // stress zone
         { duration: '30s', target: 150 },  // breaking point territory
-        { duration: '1m',  target: 0 },    // recovery — ramp down
+        { duration: '1m',  target: 0 },    // recovery â€” ramp down
     ],
     thresholds: {
         http_req_duration: ['p(95)<2000'],
@@ -18,7 +18,10 @@ export const options = {
 };
 
 const BASE_URL = 'https://reqres.in/api';
-const API_KEY = 'free_user_3GJRz7IruA5c4eRCkkRTDO1DLrF';
+const API_KEY = __ENV.API_KEY;
+if (!API_KEY) {
+    throw new Error('Set API_KEY in the environment before running this scenario.');
+}
 
 export default function () {
     const params = {

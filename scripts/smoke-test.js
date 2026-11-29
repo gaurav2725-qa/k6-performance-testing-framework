@@ -1,7 +1,7 @@
 import http from 'k6/http';
 import { check, sleep } from 'k6';
 
-// Smoke Test — minimal load, sanity check
+// Smoke Test â€” minimal load, sanity check
 // Purpose: Verify the API works at all before running bigger tests
 export const options = {
     vus: 1,           // 1 virtual user
@@ -13,7 +13,10 @@ export const options = {
 };
 
 const BASE_URL = 'https://reqres.in/api';
-const API_KEY = 'free_user_3GJRz7IruA5c4eRCkkRTDO1DLrF';
+const API_KEY = __ENV.API_KEY;
+if (!API_KEY) {
+    throw new Error('Set API_KEY in the environment before running this scenario.');
+}
 
 export default function () {
     const params = {
