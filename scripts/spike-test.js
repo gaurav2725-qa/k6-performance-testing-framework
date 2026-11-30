@@ -1,5 +1,6 @@
 import http from 'k6/http';
 import { check, sleep } from 'k6';
+import { BASE_URL, requestParams } from './config.js';
 
 // Spike Test â€” sudden burst of traffic
 // Purpose: Verify recovery after an unexpected traffic surge
@@ -16,18 +17,8 @@ export const options = {
     },
 };
 
-const BASE_URL = 'https://reqres.in/api';
-const API_KEY = __ENV.API_KEY;
-if (!API_KEY) {
-    throw new Error('Set API_KEY in the environment before running this scenario.');
-}
-
 export default function () {
-    const params = {
-        headers: { 'x-api-key': API_KEY },
-    };
-
-    const response = http.get(`${BASE_URL}/users/2`, params);
+    const response = http.get(`${BASE_URL}/users/2`, requestParams);
 
     check(response, {
         'status is 200 or 429': (r) =>

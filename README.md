@@ -4,21 +4,27 @@ k6 scenarios for API smoke, load, spike, and stress testing.
 
 ## Requirements
 
+- Node.js 18+
 - k6
-- An API key accepted by the configured test API
 
-## Run locally
+## Run locally with deterministic fixtures
 
-Set `API_KEY` in the current shell, then run a scenario:
+Node.js starts a local mock API for the duration of a selected scenario, so
+no network access or API key is required:
 
 ```powershell
-$env:API_KEY = "<your API key>"
-k6 run scripts/smoke-test.js
+node scripts/run-local-tests.js smoke
+node scripts/run-local-tests.js load
+node scripts/run-local-tests.js spike
+node scripts/run-local-tests.js stress
 ```
 
-Other scenarios are available as `scripts/load-test.js`, `scripts/spike-test.js`,
-and `scripts/stress-test.js`. Review their virtual-user and duration settings
-before targeting any service.
+Review the configured virtual-user and duration stages before running the load,
+spike, or stress scenarios.
+
+To target a real API, set `BASE_URL` and, if required, `API_KEY`, then invoke
+`k6 run scripts/<scenario>-test.js` directly. Use only a service you own or are
+authorized to test.
 
 The GitHub Actions smoke workflow expects the repository secret
 `PERFORMANCE_API_KEY`; heavier scenarios are manually selected.
