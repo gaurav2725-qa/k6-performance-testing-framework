@@ -26,5 +26,5 @@ To target a real API, set `BASE_URL` and, if required, `API_KEY`, then invoke
 `k6 run scripts/<scenario>-test.js` directly. Use only a service you own or are
 authorized to test.
 
-The GitHub Actions smoke workflow expects the repository secret
-`PERFORMANCE_API_KEY`; heavier scenarios are manually selected.
+The GitHub Actions smoke workflow and manually selected scenarios use the same
+local fixture; no repository secret is required.

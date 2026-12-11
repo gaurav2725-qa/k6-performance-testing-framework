@@ -21,29 +21,41 @@ jobs:
   smoke-test:
     if: github.event_name != 'workflow_dispatch' || inputs.scenario == 'smoke'
     runs-on: ubuntu-latest
-    name: k6 Smoke Test
-    env:
-      API_KEY: ${{ secrets.PERFORMANCE_API_KEY }}
+    name: k6 Local Fixture Smoke Test
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Run smoke test
-        uses: grafana/k6-action@v0.3.1
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
-          filename: scripts/smoke-test.js
+          node-version: 22
+
+      - name: Set up k6
+        uses: grafana/setup-k6-action@v1
+        with:
+          k6-version: '2.2.0'
+
+      - name: Run smoke test against local fixture
+        run: node scripts/run-local-tests.js smoke
 
   manual-scenario:
     if: github.event_name == 'workflow_dispatch' && inputs.scenario != 'smoke'
     runs-on: ubuntu-latest
-    name: Run selected k6 scenario
-    env:
-      API_KEY: ${{ secrets.PERFORMANCE_API_KEY }}
+    name: Run selected local k6 scenario
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Run selected scenario
-        uses: grafana/k6-action@v0.3.1
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
-          filename: scripts/${{ inputs.scenario }}-test.js
+          node-version: 22
+
+      - name: Set up k6
+        uses: grafana/setup-k6-action@v1
+        with:
+          k6-version: '2.2.0'
+
+      - name: Run selected scenario against local fixture
+        run: node scripts/run-local-tests.js "${{ inputs.scenario }}"
